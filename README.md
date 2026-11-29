@@ -2,7 +2,7 @@
 
 Academic portfolio of Shad Ebny Wahid, EEE undergraduate at Jamalpur Science and Technology University.
 
-Live at https://saadw50.github.io
+Live at https://shadebnywahid.is-a.dev
 
 Built with [Next.js](https://nextjs.org) (App Router, TypeScript) and exported as a static site: `next build` writes plain HTML, CSS and JS to `out/`, and GitHub Actions publishes that folder to GitHub Pages.
 
@@ -35,6 +35,6 @@ npm run lint
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `out/`.
-One-time setting: GitHub repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+One-time settings: GitHub repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The custom domain is stored in `public/CNAME`. After the is-a.dev registration pull request is merged, add `shadebnywahid.is-a.dev` under **Settings → Pages → Custom domain**.
 
 The same repo also deploys to Vercel with no extra configuration (import the repo at vercel.com/new).
