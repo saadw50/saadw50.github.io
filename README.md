@@ -2,9 +2,14 @@
 
 Academic portfolio of Shad Ebny Wahid, EEE undergraduate at Jamalpur Science and Technology University.
 
-Live at https://saadw50.github.io
+Live at [shadebnywahid.is-a.dev](https://shadebnywahid.is-a.dev/).
 
 Built with [Next.js](https://nextjs.org) (App Router, TypeScript) and exported as a static site: `next build` writes plain HTML, CSS and JS to `out/`, and GitHub Actions publishes that folder to GitHub Pages.
+
+The custom domain is configured in the repository's GitHub Pages settings. DNS points
+`shadebnywahid.is-a.dev` to `saadw50.github.io`. The Actions publishing workflow does
+not use a `CNAME` file. `SITE_URL` in `lib/site.ts` supplies the canonical URLs,
+social metadata, structured data, robots file and sitemap.
 
 ## Work on it locally
 

@@ -1,7 +1,7 @@
 // One place for the facts that appear in metadata, JSON-LD, the footer and the
 // sitemap, so they cannot drift apart.
 
-export const SITE_URL = "https://saadw50.github.io";
+export const SITE_URL = "https://shadebnywahid.is-a.dev";
 
 export const PERSON = {
   name: "Shad Ebny Wahid",
