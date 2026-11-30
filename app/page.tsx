@@ -2,6 +2,8 @@ import FlagshipProjects from "@/components/FlagshipProjects";
 import Hero from "@/components/Hero";
 import Lightbox from "@/components/Lightbox";
 import Nav from "@/components/Nav";
+import PortfolioTabs from "@/components/PortfolioTabs";
+import Blogs from "@/components/sections/Blogs";
 import Boards from "@/components/sections/Boards";
 import Projects from "@/components/sections/Projects";
 import { Contact, Footer } from "@/components/sections/Simple";
@@ -37,9 +39,12 @@ export default function Page() {
       <Nav />
       <main className="wrap" id="main" tabIndex={-1}>
         <Hero />
-        <FlagshipProjects />
-        <Boards featured />
-        <Projects />
+        <PortfolioTabs panels={[
+          <FlagshipProjects key="flagships" />,
+          <Boards featured key="pcb" />,
+          <Projects key="builds" />,
+          <Blogs key="blogs" />,
+        ]} />
         <Contact />
       </main>
       <Footer />
