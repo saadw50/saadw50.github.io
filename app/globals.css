@@ -50,6 +50,60 @@ nav .mark{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--ink
 nav ul{list-style:none;display:flex;gap:4px 18px;margin:0;padding:0;min-width:0}
 nav ul a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
 nav ul a:hover{color:var(--ink)}
+nav ul a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--copper);text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* Homepage tabs use the existing project sections and preserve shareable hashes. */
+.portfolio-tabs{scroll-margin-top:78px}
+.portfolio-tablist{display:flex;gap:8px;border-bottom:1px solid var(--line-strong);padding-bottom:12px}
+.portfolio-tablist button{flex:1;min-height:48px;padding:12px 18px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font:600 16px/1.4 var(--body);cursor:pointer}
+.portfolio-tablist button:hover{background:var(--panel);color:var(--ink)}
+.portfolio-tablist button[aria-selected="true"]{background:var(--panel);border-color:var(--line-strong);color:var(--copper-ink);box-shadow:inset 0 -3px var(--copper)}
+.portfolio-panel>section{border-top:0;padding-top:34px}
+.portfolio-panel:focus{outline-offset:5px}
+
+/* Writing stays separate from project demonstrations, with a quiet reading layout. */
+.blog-list{display:grid;gap:24px}
+.blog-card{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.blog-card-image{display:block;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:start}
+.blog-card-image img{width:100%;height:190px;object-fit:cover}
+.blog-card-copy{min-width:0;padding-top:2px}
+.blog-category{display:block;font-size:14px;font-weight:600;color:var(--copper-ink);margin:0 0 10px}
+.blog-card h3{font-size:clamp(23px,3vw,29px);line-height:1.2}
+.blog-card h3 a{color:var(--ink);text-decoration:none}
+.blog-card h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.blog-card p{color:var(--muted);margin:13px 0;font-size:16px}
+.blog-meta{display:flex;flex-wrap:wrap;gap:5px 20px;color:var(--muted);font-size:14px}
+.blog-all{margin-top:26px}
+.blog-article{padding:44px 0 64px}
+.blog-post-header{max-width:800px;margin:0 auto 32px}
+.blog-back{display:inline-block;margin-bottom:30px;font-size:14px}
+.blog-post-header h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.02em;line-height:1.1}
+.blog-deck{font-size:20px;line-height:1.6;color:var(--muted);margin:20px 0}
+.blog-post-image{max-width:900px;margin:0 auto 36px}
+.blog-post-image img{width:100%;max-height:500px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:var(--panel-2)}
+.blog-post-image figcaption{font-size:14px;margin-top:10px}
+.blog-body{max-width:720px;margin:auto;font-size:18px;line-height:1.85}
+.blog-body section{border:0;padding:0 0 24px}
+.blog-body h2{font-size:27px;line-height:1.25;margin:0 0 17px}
+.blog-body p{margin:0 0 18px}
+.blog-status{padding:20px 24px;border-left:3px solid var(--copper);background:var(--panel);font-size:16px}
+.blog-status h2{font-size:18px;margin-bottom:8px}
+.blog-status p{margin:0}
+.blog-sources,.blog-related{border-top:1px solid var(--line);padding-top:26px;margin-top:30px;font-size:16px}
+.blog-sources h2,.blog-related h2{font-size:21px;margin-bottom:12px}
+.blog-sources ul,.blog-related ul{margin:0;padding-left:20px}
+.blog-sources li,.blog-related li{margin:8px 0}
+@media (max-width:600px){
+  .portfolio-tablist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .portfolio-tablist button{padding:10px;font-size:15px}
+  .portfolio-panel>section{padding-top:27px}
+  .blog-card{grid-template-columns:1fr;gap:18px}
+  .blog-card-image img{height:210px}
+  .blog-article{padding-top:30px}
+  .blog-deck{font-size:17px}
+  .blog-body{font-size:16px;line-height:1.8}
+  .blog-body h2{font-size:24px}
+}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px;align-items:start;padding-block:48px 44px}
