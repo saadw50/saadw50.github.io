@@ -25,7 +25,7 @@ export default function Hero() {
           ))}
         </p>
         <div className="actions">
-          <Link className="btn primary" href="/#work">Explore the two systems <ArrowRight size={16} aria-hidden="true" /></Link>
+          <a className="btn primary" href="#work">Explore the two systems <ArrowRight size={16} aria-hidden="true" /></a>
           <a className="btn" href="/cv.pdf" download="Shad-Ebny-Wahid-CV.pdf">
             <FileDown size={16} aria-hidden="true" />Download CV <span className="btn-note">PDF, 50 KB</span>
           </a>
