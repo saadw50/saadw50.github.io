@@ -1,6 +1,9 @@
 import FlagshipProjects from "@/components/FlagshipProjects";
 import Hero from "@/components/Hero";
+import Lightbox from "@/components/Lightbox";
 import Nav from "@/components/Nav";
+import Boards from "@/components/sections/Boards";
+import Projects from "@/components/sections/Projects";
 import { Contact, Footer } from "@/components/sections/Simple";
 import { PERSON, SITE_URL, UPDATED_ISO } from "@/lib/site";
 
@@ -35,9 +38,12 @@ export default function Page() {
       <main className="wrap" id="main" tabIndex={-1}>
         <Hero />
         <FlagshipProjects />
+        <Boards featured />
+        <Projects />
         <Contact />
       </main>
       <Footer />
+      <Lightbox />
     </>
   );
 }

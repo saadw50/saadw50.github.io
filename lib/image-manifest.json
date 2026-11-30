@@ -57,6 +57,60 @@
       256
     ]
   },
+  "project_solar": {
+    "width": 1600,
+    "height": 2133,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "project_transformer": {
+    "width": 1600,
+    "height": 2133,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "pcb_strokeband": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "pcb_strokeband_m": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "pcb_gan_charger": {
+    "width": 1600,
+    "height": 985,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "pcb_lifepo4_concept": {
+    "width": 1280,
+    "height": 768,
+    "variants": [
+      480,
+      800,
+      1200
+    ]
+  },
   "fig_delay_fit": {
     "width": 503,
     "height": 340,

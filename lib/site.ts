@@ -9,6 +9,7 @@ export const PERSON = {
   phoneDisplay: "+880 1837 096689",
   phoneHref: "tel:+8801837096689",
   github: "https://github.com/saadw50",
+  aboutme: "https://github.com/saadw50/aboutme",
   orcid: "https://orcid.org/0009-0009-5240-1184",
   orcidId: "0009-0009-5240-1184",
   fiverr: "https://www.fiverr.com/shadwahid50",
@@ -19,7 +20,7 @@ export const PERSON = {
 
 // Update this when the page content changes. It drives the footer
 // "Updated" line, the sitemap <lastmod> and JSON-LD dateModified.
-export const UPDATED_ISO = "2026-11-17";
+export const UPDATED_ISO = "2026-11-30";
 
 export function updatedLabel(iso: string = UPDATED_ISO): string {
   const [y, m] = iso.split("-").map(Number);

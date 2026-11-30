@@ -16,8 +16,8 @@ export default function Experience() {
               <h3>PCB Designer, Early <span className="nw">Stroke-Risk</span> Detection Wristband</h3>
               <ul>
                 <li>Designed the complete wristband board in KiCad: a compact 4-layer layout (signal, GND, 3.3 V, signal).</li>
-                <li>Integrated an ESP32-S3 module, MAX30102 PPG sensor, single-lead ECG front-end and MPU-6050 IMU, with an OLED display, USB-C charging, microSD logging and a 500 mAh LiPo.</li>
-                <li>Delivered a DRC-clean, manufacturing-ready design for the team&apos;s planned patient study.</li>
+                <li>Integrated an ESP32-S3 module, MAX30101 PPG sensor, AD8232 ECG front end and MPU-6050 IMU, with an OLED display, USB-C charging, microSD logging and a 500 mAh LiPo.</li>
+                <li>Delivered a netlist-checked PCB layout and fabrication package. The integrated board and the larger module-carrier revision are documented separately.</li>
               </ul>
             </div>
             <figure className="arch">

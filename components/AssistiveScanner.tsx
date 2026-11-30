@@ -1,3 +1,21 @@
+"use client";
+
+import { Pause, Play } from "lucide-react";
+import { useId, useState, useSyncExternalStore } from "react";
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(callback: () => void) {
+  const media = window.matchMedia(REDUCE);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+const SCENES = [
+  { id: "lane", label: "Lane follow", status: "Following the lane" },
+  { id: "stop", label: "Stop sign", status: "Stop sign detected · holding position" },
+  { id: "obstacle", label: "Obstacle", status: "Obstacle detected · holding position" },
+] as const;
+
 type AssistiveScannerProps = {
   title: string;
   description: string;
@@ -11,17 +29,31 @@ export default function AssistiveScanner({
   note,
   className = "",
 }: AssistiveScannerProps) {
+  const uid = useId().replaceAll(":", "");
+  const [scene, setScene] = useState<(typeof SCENES)[number]["id"]>("lane");
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia(REDUCE).matches, () => true);
+  const paused = choice ?? reduced;
+  const status = SCENES.find((item) => item.id === scene)!.status;
+
   return (
-    <div className={`paper-scanner ${className}`.trim()}>
-      <svg viewBox="0 0 680 430" role="img" aria-labelledby="paper-scanner-title paper-scanner-desc">
-        <title id="paper-scanner-title">{title}</title>
-        <desc id="paper-scanner-desc">{description}</desc>
+    <div className={`paper-scanner ${className}`.trim()} data-scene={scene} data-paused={paused}>
+      <div className="scanner-toolbar">
+        <span>ILLUSTRATIVE DEMO</span>
+        <button className="scanner-play" type="button" aria-pressed={!paused} onClick={() => setChoice(!paused)} aria-label={paused ? "Play vehicle animation" : "Pause vehicle animation"}>
+          {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+          {paused ? "Play" : "Pause"}
+        </button>
+      </div>
+      <svg viewBox="0 0 680 430" role="img" aria-labelledby={`${uid}-title ${uid}-desc`}>
+        <title id={`${uid}-title`}>{title}</title>
+        <desc id={`${uid}-desc`}>{description} Choose a demonstration scenario below the animation.</desc>
         <defs>
-          <linearGradient id="paper-road" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}-road`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#13242d" />
             <stop offset="1" stopColor="#081117" />
           </linearGradient>
-          <radialGradient id="paper-radar" cx="50%" cy="100%" r="80%">
+          <radialGradient id={`${uid}-radar`} cx="50%" cy="100%" r="80%">
             <stop offset="0" stopColor="#38d5c8" stopOpacity=".2" />
             <stop offset="1" stopColor="#38d5c8" stopOpacity="0" />
           </radialGradient>
@@ -33,9 +65,9 @@ export default function AssistiveScanner({
           <path d="M90 0V430M180 0V430M270 0V430M360 0V430M450 0V430M540 0V430M630 0V430" />
         </g>
 
-        <path d="M242 92H438L624 430H56Z" fill="url(#paper-road)" className="paper-road" />
+        <path d="M242 92H438L624 430H56Z" fill={`url(#${uid}-road)`} className="paper-road" />
         <path d="M340 92L340 430M287 92L194 430M393 92L486 430" className="paper-lanes" />
-        <path d="M340 380L214 126A286 286 0 0 1 466 126Z" fill="url(#paper-radar)" className="paper-radar-area" />
+        <path d="M340 380L214 126A286 286 0 0 1 466 126Z" fill={`url(#${uid}-radar)`} className="paper-radar-area" />
         <g className="paper-radar-rings" aria-hidden="true">
           <path d="M272 314A76 76 0 0 1 408 314" />
           <path d="M227 237A130 130 0 0 1 453 237" />
@@ -71,10 +103,17 @@ export default function AssistiveScanner({
         </g>
 
         <g className="paper-scan-labels">
-          <text x="24" y="404">LANE: LOCKED</text>
-          <text x="531" y="404">MODE: ASSIST</text>
+          <text x="24" y="404">{scene === "lane" ? "LANE FOLLOW" : "HOLD POSITION"}</text>
+          <text x="531" y="404">SIMULATION</text>
         </g>
       </svg>
+
+      <div className="scanner-scenes" role="group" aria-label="Vehicle demonstration scenario">
+        {SCENES.map((item) => (
+          <button type="button" key={item.id} aria-pressed={scene === item.id} onClick={() => setScene(item.id)}>{item.label}</button>
+        ))}
+      </div>
+      <div className="scanner-status" role="status">{status}</div>
 
       <div className="paper-readout" aria-hidden="true">
         <span><small>NAV</small><b>PIXEL SUM</b></span>

@@ -32,6 +32,23 @@ npm run lint
 | `public/` | Photos, CV, favicon files served as-is |
 | `scripts/make-images.mjs` | Makes smaller copies of the photos (`npm run images`) |
 
+## Project content
+
+The homepage places the ultrasonic imager and assistive vehicle side by side on desktop,
+with one column on smaller screens. The vehicle demonstration includes lane-follow,
+stop-sign and obstacle scenes, a pause control and reduced-motion support. It is an
+illustration, not a sensor feed.
+
+`data/boards.ts` keeps the completed work and validation status for each PCB design.
+StrokeBand is the compact integrated four-layer board; StrokeBand-M is the separate
+two-layer module carrier. GaN65W is an unbuilt charger design. The 4S LiFePO4 charger
+remains a concept study, with no native schematic, PCB or fabrication release claimed.
+
+The solar-tracker and transformer photos were supplied by Shad Ebny Wahid. PCB images
+are design renders or diagrams from his design packages. Displayed vital signs in the
+StrokeBand renders are illustrative. The GitHub profile notes are at
+https://github.com/saadw50/aboutme.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `out/`.

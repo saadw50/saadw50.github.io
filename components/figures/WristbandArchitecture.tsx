@@ -1,14 +1,14 @@
 /* System architecture of the stroke-risk wristband, from the facts only. Bus labels are shown
-   where the part fixes them (MAX30102 and MPU-6050 are I²C parts); other links are unlabelled. */
+   where the part fixes them (MAX30101 and MPU-6050 are I²C parts); other links are unlabelled. */
 export default function WristbandArchitecture() {
   return (
-    <svg className="dg" viewBox="0 0 520 262" role="img" aria-label="Block diagram. The MAX30102 PPG sensor and the MPU-6050 IMU talk to the ESP32-S3 over I2C, and the single-lead ECG front-end also feeds it. The ESP32-S3 drives an OLED display and logs to microSD. Power runs from USB-C through a charger to a 500 mAh LiPo and a 3.3 volt regulator that supplies the board.">
+    <svg className="dg" viewBox="0 0 520 262" role="img" aria-label="Block diagram. The MAX30101 PPG sensor and the MPU-6050 IMU talk to the ESP32-S3 over I2C, and the single-lead ECG front-end also feeds it. The ESP32-S3 drives an OLED display and logs to microSD. Power runs from USB-C through a charger to a 500 mAh LiPo and a 3.3 volt regulator that supplies the board.">
       <defs>
         <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="currentColor" />
         </marker>
       </defs>
-      <rect className="box" x="10" y="14" width="118" height="44" rx="6" /><text className="b" x="69" y="33" textAnchor="middle">PPG sensor</text><text className="s" x="69" y="49" textAnchor="middle">MAX30102</text>
+      <rect className="box" x="10" y="14" width="118" height="44" rx="6" /><text className="b" x="69" y="33" textAnchor="middle">PPG sensor</text><text className="s" x="69" y="49" textAnchor="middle">MAX30101</text>
       <rect className="box" x="10" y="78" width="118" height="44" rx="6" /><text className="b" x="69" y="97" textAnchor="middle">ECG front-end</text><text className="s" x="69" y="113" textAnchor="middle">single lead</text>
       <rect className="box" x="10" y="142" width="118" height="44" rx="6" /><text className="b" x="69" y="161" textAnchor="middle">IMU</text><text className="s" x="69" y="177" textAnchor="middle">MPU-6050</text>
       <rect className="box" x="200" y="70" width="120" height="60" rx="6" /><text className="b" x="260" y="96" textAnchor="middle">ESP32-S3</text><text className="s" x="260" y="113" textAnchor="middle">MCU · Wi-Fi · BLE</text>

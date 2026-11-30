@@ -75,6 +75,7 @@ export function Contact() {
             <a className="btn" href="/cv.pdf">CV (PDF, 50 KB)</a>
             <a className="btn" href={PERSON.orcid}>ORCID</a>
             <a className="btn" href={PERSON.github}>GitHub</a>
+            <a className="btn" href={PERSON.aboutme}>GitHub profile notes</a>
           </div>
         </div>
       </div>
