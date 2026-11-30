@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Languages } from "lucide-react";
+import { Languages } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import AssistiveScanner from "@/components/AssistiveScanner";
@@ -45,7 +45,7 @@ export default function AssistiveProjectPreview() {
   const copy = COPY[language];
 
   return (
-    <article className="flagship-row flagship-reverse flagship-car">
+    <article className="flagship-row flagship-car">
       <div className="flagship-visual">
         <AssistiveScanner
           title={copy.scannerTitle}
@@ -74,7 +74,7 @@ export default function AssistiveProjectPreview() {
           ))}
         </dl>
         <Link className="flagship-link" href="/projects/assistive-car/">
-          {copy.details} <ArrowUpRight aria-hidden="true" size={17} />
+          {copy.details}
         </Link>
       </div>
     </article>
