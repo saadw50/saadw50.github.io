@@ -1,5 +1,5 @@
 import CopyEmail from "@/components/CopyEmail";
-import { PERSON, updatedLabel } from "@/lib/site";
+import { PERSON, SITE_URL, updatedLabel } from "@/lib/site";
 
 export function About() {
   return (
@@ -90,7 +90,7 @@ export function Footer() {
         <span>© 2026 {PERSON.name}</span>
         <span>Updated {updatedLabel()}</span>
         <span>Built with Next.js, hosted on GitHub Pages</span>
-        <span className="print-only">saadw50.github.io · the interactive figures (Fig. 4 and the simulated scan) are online</span>
+        <span className="print-only">{SITE_URL.replace("https://", "")} · the interactive figures (Fig. 4 and the simulated scan) are online</span>
       </div>
     </footer>
   );
