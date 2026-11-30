@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import Link from "next/link";
 
 const TABS = [
   { id: "work", label: "Flagships" },
@@ -36,7 +37,10 @@ export default function PortfolioTabs({ panels }: { panels: ReactNode[] }) {
   }, [hash]);
 
   function select(index: number) {
-    window.location.hash = TABS[index].id;
+    const next = TABS[index].id;
+    if (getHash() === next) return;
+    window.history.pushState(null, "", `#${next}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -87,7 +91,7 @@ export default function PortfolioTabs({ panels }: { panels: ReactNode[] }) {
         </div>
       ))}
       <noscript>
-        <p>Browse the <a href="/projects/">project archive</a> and <a href="/blogs/">blogs</a> without JavaScript.</p>
+        <p>Browse the <Link href="/projects/">project archive</Link> and <Link href="/blogs/">blogs</Link> without JavaScript.</p>
       </noscript>
     </div>
   );
