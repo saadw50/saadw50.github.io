@@ -501,8 +501,7 @@ input[type=range]{width:100%;accent-color:var(--copper);margin:0}
 .paper-copy[lang="bn"] .paper-eyebrow{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;font-size:13px;letter-spacing:0;text-transform:none}
 .paper-copy h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.015em}
 .paper-lead{margin:16px 0 0;color:var(--muted);font-size:16px;max-width:54ch}
-.paper-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
-.maintenance-message{flex-basis:100%;margin:2px 0 0;padding:10px 12px;border-left:2px solid var(--paper-amber);background:var(--panel-2);color:var(--muted);font-size:13px;line-height:1.5}
+.paper-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .paper-minihead{margin:28px 0 10px;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .paper-copy[lang="bn"] .paper-minihead{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;font-size:13px;letter-spacing:0;text-transform:none}
 .paper-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}
@@ -521,7 +520,7 @@ input[type=range]{width:100%;accent-color:var(--copper);margin:0}
 .paper-limit b{font:600 11px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--paper-amber)}
 .paper-limit p{margin:0;color:#AFC0C9;font-size:13px;line-height:1.55}
 .paper-detail[lang="bn"] .paper-limit b{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;font-size:13px;letter-spacing:0;text-transform:none}
-.paper-language-note{margin:15px 0 0;color:#728A97;font-size:11px}
+.paper-publication-note{margin:16px 0 0;color:#AFC0C9;font-size:13px}
 
 /* concise home: two flagship systems carry the visual weight */
 .hero-compact{grid-template-columns:minmax(330px,.82fr) minmax(0,1.18fr);gap:54px;align-items:center;padding-block:42px 44px}

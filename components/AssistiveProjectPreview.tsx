@@ -18,9 +18,9 @@ const COPY = {
     details: "Open system details",
     languageLabel: "Preview language",
     stats: [
-      { value: "85%", label: "custom-track navigation" },
+      { value: "85%", label: "navigation (17/20 custom-track trials)" },
       { value: "0.995", label: "currency mAP@50" },
-      { value: "98%", label: "SMS delivery" },
+      { value: "98%", label: "SMS delivery (49/50 messages)" },
     ],
   },
   bn: {
@@ -33,9 +33,9 @@ const COPY = {
     details: "সিস্টেমের বিস্তারিত দেখুন",
     languageLabel: "প্রিভিউ ভাষা",
     stats: [
-      { value: "৮৫%", label: "কাস্টম-ট্র্যাক নেভিগেশন" },
+      { value: "৮৫%", label: "নেভিগেশন (কাস্টম ট্র্যাকে ২০টির মধ্যে ১৭টি পরীক্ষা)" },
       { value: "০.৯৯৫", label: "মুদ্রা mAP@50" },
-      { value: "৯৮%", label: "SMS পৌঁছানো" },
+      { value: "৯৮%", label: "SMS পৌঁছানো (৫০টির মধ্যে ৪৯টি বার্তা)" },
     ],
   },
 } as const;

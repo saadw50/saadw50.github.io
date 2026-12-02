@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import AssistiveScanner from "@/components/AssistiveScanner";
+import { PERSON } from "@/lib/site";
 import {
   Languages,
   MapPinned,
   Navigation,
   ShieldCheck,
   WalletCards,
-  Wrench,
 } from "lucide-react";
 
 type Language = "en" | "bn";
@@ -19,8 +19,8 @@ const COPY = {
     eyebrow: "Integrated assistive vehicle · bilingual system brief",
     title: "A unified assistive platform for visually impaired individuals",
     lead: "An autonomous prototype that combines lane navigation, Bangladeshi currency recognition, GPS/GSM tracking and safety features in one assistive vehicle platform.",
-    publicationAccess: "Publication access",
-    maintenanceMessage: "Under maintenance — the research document is not publicly available.",
+    projectCode: "Related navigation project on GitHub",
+    researchContact: "Email me about the study",
     scannerTitle: "Assistive vehicle scanner",
     scannerDescription: "Illustrative scanner view of the autonomous vehicle, lane, stop-sign detection and GPS link.",
     scannerNote: "Illustrative system map — not a live sensor feed",
@@ -52,15 +52,15 @@ const COPY = {
     ],
     limitsLabel: "Evidence boundary",
     limits: "The study used one customised track, 20 navigation trials, small custom image datasets and GPS with indoor satellite limitations. It demonstrates subsystem integration, not road-ready safety or validated GPS accuracy.",
-    languageNote: "English is the default. This switch changes the public project brief. Research-document access is under maintenance.",
+    publicationNote: "The research manuscript is currently private. The public Raspberry Pi and Arduino project documents related work on lane following and motor control.",
   },
   bn: {
     languageLabel: "ব্রিফের ভাষা",
     eyebrow: "সমন্বিত সহায়ক যানবাহন · দ্বিভাষিক সিস্টেম ব্রিফ",
     title: "দৃষ্টিপ্রতিবন্ধী ব্যক্তিদের জন্য একটি সমন্বিত সহায়ক প্ল্যাটফর্ম",
     lead: "একটি স্বয়ংক্রিয় প্রোটোটাইপ, যেখানে লেন নেভিগেশন, বাংলাদেশি মুদ্রা শনাক্তকরণ, GPS/GSM ট্র্যাকিং এবং নিরাপত্তা বৈশিষ্ট্য একই সহায়ক যানবাহন প্ল্যাটফর্মে যুক্ত করা হয়েছে।",
-    publicationAccess: "প্রকাশনা অ্যাক্সেস",
-    maintenanceMessage: "রক্ষণাবেক্ষণ চলছে — গবেষণা নথিটি জনসাধারণের জন্য উন্মুক্ত নয়।",
+    projectCode: "GitHub-এ সংশ্লিষ্ট নেভিগেশন প্রজেক্ট",
+    researchContact: "গবেষণা সম্পর্কে আমাকে ইমেইল করুন",
     scannerTitle: "সহায়ক যানবাহনের স্ক্যানার",
     scannerDescription: "স্বয়ংক্রিয় গাড়ি, লেন, স্টপ-সাইন শনাক্তকরণ এবং GPS সংযোগের একটি ব্যাখ্যামূলক স্ক্যানার দৃশ্য।",
     scannerNote: "ব্যাখ্যামূলক সিস্টেম ম্যাপ — এটি লাইভ সেন্সর ফিড নয়",
@@ -92,7 +92,7 @@ const COPY = {
     ],
     limitsLabel: "প্রমাণের সীমা",
     limits: "গবেষণায় একটি কাস্টম ট্র্যাক, ২০টি নেভিগেশন পরীক্ষা, ছোট কাস্টম ইমেজ ডেটাসেট এবং ঘরের ভেতরে স্যাটেলাইট-সংযোগ সীমিত এমন GPS ব্যবহার করা হয়েছে। এটি সাবসিস্টেম সমন্বয় দেখায়; সড়ক-প্রস্তুত নিরাপত্তা বা যাচাইকৃত GPS নির্ভুলতা প্রতিষ্ঠা করে না।",
-    languageNote: "ডিফল্ট ভাষা ইংরেজি। এই সুইচটি পাবলিক প্রজেক্ট ব্রিফের ভাষা বদলায়। গবেষণা নথির অ্যাক্সেস রক্ষণাবেক্ষণাধীন।",
+    publicationNote: "গবেষণার পাণ্ডুলিপি বর্তমানে ব্যক্তিগত। প্রকাশ্য Raspberry Pi ও Arduino প্রজেক্টে লেন অনুসরণ ও মোটর নিয়ন্ত্রণের সংশ্লিষ্ট কাজ বর্ণনা করা হয়েছে।",
   },
 } as const;
 
@@ -100,7 +100,6 @@ const subsystemIcons = [Navigation, WalletCards, MapPinned, ShieldCheck] as cons
 
 export default function AssistivePaper() {
   const [language, setLanguage] = useState<Language>("en");
-  const [showMaintenance, setShowMaintenance] = useState(false);
   const copy = COPY[language];
 
   return (
@@ -126,23 +125,6 @@ export default function AssistivePaper() {
             <span className="paper-eyebrow">{copy.eyebrow}</span>
             <h2 id="assistive-system-title">{copy.title}</h2>
             <p className="paper-lead">{copy.lead}</p>
-            <div className="paper-actions">
-              <button
-                type="button"
-                className="btn primary"
-                aria-expanded={showMaintenance}
-                aria-controls="publication-maintenance-message"
-                onClick={() => setShowMaintenance(true)}
-              >
-                <Wrench aria-hidden="true" size={17} /> {copy.publicationAccess}
-              </button>
-              {showMaintenance && (
-                <p className="maintenance-message" id="publication-maintenance-message" role="status">
-                  {copy.maintenanceMessage}
-                </p>
-              )}
-            </div>
-
             <h3 className="paper-minihead">{copy.metricsLabel}</h3>
             <dl className="paper-metrics">
               {copy.metrics.map((metric) => (
@@ -174,7 +156,11 @@ export default function AssistivePaper() {
             <b>{copy.limitsLabel}</b>
             <p>{copy.limits}</p>
           </aside>
-          <p className="paper-language-note">{copy.languageNote}</p>
+          <p className="paper-publication-note">{copy.publicationNote}</p>
+          <div className="paper-actions">
+            <a className="btn" href="https://github.com/saadw50/Autonomous_Car_pi">{copy.projectCode}</a>
+            <a className="btn" href={`mailto:${PERSON.email}`}>{copy.researchContact}</a>
+          </div>
         </div>
       </div>
     </section>

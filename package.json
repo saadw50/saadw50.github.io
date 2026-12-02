@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node --test scripts/export.test.mjs",
     "preview": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "images": "node scripts/make-images.mjs"
