@@ -19,15 +19,15 @@ export default function FlagshipProjects() {
         <div className="flagship-visual"><ScopeInstrument compact /></div>
         <div className="flagship-copy">
           <span className="flagship-kicker">Flagship 01 · Transducer array</span>
-          <h3>40 kHz ultrasonic imager</h3>
-          <p>A 40 kHz sensing prototype with eight MOSFET-switched transmitters, a separate analog receiver, ESP32 timing control and a range-angle display.</p>
+          <h3>EchoArray ultrasonic imager</h3>
+          <p>I built a 40 kHz array with an ESP32 and separate transmit and receive boards. In a bench test, a single reflector at 60 cm produced three peaks. The spacing between transmitters helps explain why.</p>
           <dl className="flagship-stats">
             <div><dt>split-board array</dt><dd>8 TX / 1 RX</dd></div>
             <div><dt>electrical timing RMS</dt><dd>{DELAY_FIT.rmseNs} ns</dd></div>
             <div><dt>real scan sector</dt><dd>±{SWEEP_DEG}°</dd></div>
           </dl>
           <Link className="flagship-link" href="/projects/ultrasonic-imager/">
-            Explore transducer &amp; imager
+            Explore EchoArray and the 60 cm test
           </Link>
         </div>
       </article>

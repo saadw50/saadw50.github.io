@@ -574,6 +574,21 @@ input[type=range]{width:100%;accent-color:var(--copper);margin:0}
 .project-intro h1{font-size:clamp(43px,7vw,72px);letter-spacing:-.02em}
 .project-intro>p{max-width:67ch;margin:20px 0 0;color:var(--muted);font-size:18px}
 .project-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.echo-feature,.echo-result{display:grid;align-items:start;gap:clamp(20px,3vw,32px)}
+.echo-feature{grid-template-columns:1fr 1fr;align-items:center;margin-bottom:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.echo-feature img{border-radius:4px;width:100%}
+.echo-feature h3{margin-top:6px;font-size:26px}
+.echo-feature p,.echo-finding p,.echo-method p{margin:10px 0;color:var(--muted)}
+.echo-feature a,.echo-finding a{font-weight:600}
+.echo-result{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.echo-finding strong{color:var(--ink)}
+.echo-method{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.echo-method summary{font-weight:600;cursor:pointer;color:var(--copper-ink)}
+.echo-method p{max-width:76ch}
+@media(max-width:860px){
+  .echo-result,.echo-feature{grid-template-columns:1fr}
+  .echo-feature{padding:16px}
+}
 .project-live{padding-top:22px}
 .project-live-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;margin-bottom:24px}
 .project-live-head h2{font-size:32px}

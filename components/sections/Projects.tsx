@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Photo from "@/components/Photo";
 
 type Project = { ref: string; status: string; title: string; text: string; tags: string[]; photo: string; alt: string };
@@ -15,6 +16,20 @@ export default function Projects() {
         <div className="label">Projects</div>
         <div className="prose"><h2>Engineering projects</h2></div>
       </div>
+      <article className="echo-feature">
+        <Photo
+          name="echoarray_boards"
+          alt="EchoArray transmitter board with eight transducers beside the smaller receiver board"
+          sizes="(max-width: 860px) calc(100vw - 40px), 490px"
+          zoomCaption="EchoArray · Eight switched 40 kHz channels on the left and a single ultrasonic receiver on the right."
+        />
+        <div>
+          <span className="ref">Ultrasonics · Bench test</span>
+          <h3>EchoArray</h3>
+          <p>I designed these two PCBs to steer ultrasound electronically. See how one reflector produced three peaks in a 60 cm test.</p>
+          <Link href="/projects/ultrasonic-imager/#recorded-scan">Compare the recorded echoes</Link>
+        </div>
+      </article>
       <div className="grid">
         {MAIN.map((p) => (
           <article className="card project-photo-card" key={p.title}>

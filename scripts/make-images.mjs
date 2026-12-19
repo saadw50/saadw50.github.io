@@ -13,6 +13,8 @@ const DIR = "public/images";
 // widths are CSS-pixel slots x2 for high-DPI screens, capped below the original width.
 // Photos are JPEG; plots and screenshots (ext "webp") keep sharp text as WebP.
 const JOBS = [
+  { name: "echoarray_boards", widths: [480, 800, 1200] },
+  { name: "echoarray_60cm", widths: [], ext: "png" },
   { name: "acoustic_array", widths: [480, 800, 1200] },
   { name: "acoustic_scan", widths: [480, 800, 1200] },
   { name: "board_tx", widths: [480, 800, 1200] },
