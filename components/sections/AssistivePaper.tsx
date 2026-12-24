@@ -16,22 +16,21 @@ type Language = "en" | "bn";
 const COPY = {
   en: {
     languageLabel: "Brief language",
-    eyebrow: "Integrated assistive vehicle · bilingual system brief",
-    title: "A unified assistive platform for visually impaired individuals",
-    lead: "An autonomous prototype that combines lane navigation, Bangladeshi currency recognition, GPS/GSM tracking and safety features in one assistive vehicle platform.",
+    eyebrow: "Joity · December 2026",
+    title: "Classifying right bends and straight lanes",
+    lead: "I developed a lane-direction detector for a Raspberry Pi 5 and Arduino Uno car. It combines U-Net and sliding-window predictions from the same bird’s-eye view of the track.",
     publicationAccess: "Publication access",
     maintenanceMessage: "Under maintenance — the research document is not publicly available.",
     scannerTitle: "Assistive vehicle scanner",
     scannerDescription: "Illustrative scanner view of the autonomous vehicle, lane, stop-sign detection and GPS link.",
     scannerNote: "Illustrative system map — not a live sensor feed",
-    metricsLabel: "Reported results",
+    metricsLabel: "Lane classifier results",
     metrics: [
-      { value: "85%", label: "Navigation success", note: "17 of 20 custom-track trials" },
-      { value: "0.965", label: "YOLOv8 mAP@50", note: "Stop-sign and obstacle mean" },
-      { value: "0.995", label: "YOLOv11 mAP@50", note: "Six-denomination currency mean" },
-      { value: "98%", label: "SMS transmission", note: "49 of 50 test messages" },
+      { value: "94.97%", label: "Reviewed right-bend and straight views", note: "189 of 199 correct, versus 185 for either method alone" },
+      { value: "14.39 FPS", label: "Laptop CPU replay", note: "Separate 95-frame replay of both branches" },
+      { value: "50/67", label: "Guided-run right bends", note: "One hand-guided recording, scored separately" },
     ],
-    systemsLabel: "Four integrated subsystems",
+    systemsLabel: "Earlier assistive prototype",
     systems: [
       {
         title: "Autonomous navigation",
@@ -39,7 +38,7 @@ const COPY = {
       },
       {
         title: "Digital wallet",
-        text: "YOLOv11 recognises six Bangladeshi banknote denominations. Table VII reports mean precision 0.996 and mean recall 0.999.",
+        text: "YOLOv11 recognises six Bangladeshi banknote denominations.",
       },
       {
         title: "Location tracking",
@@ -51,27 +50,26 @@ const COPY = {
       },
     ],
     limitsLabel: "Evidence boundary",
-    limits: "The study used one customised track, 20 navigation trials, small custom image datasets and GPS with indoor satellite limitations. It demonstrates subsystem integration, not road-ready safety or validated GPS accuracy.",
+    limits: "The 199 views were screened by the U-Net pipeline before review. The guided-run sample overlaps by recording and is scored separately. Physical left bends, autonomous laps and combined-detector performance on the Pi still need validation.",
     languageNote: "English is the default. This switch changes the public project brief. Research-document access is under maintenance.",
   },
   bn: {
     languageLabel: "ব্রিফের ভাষা",
-    eyebrow: "সমন্বিত সহায়ক যানবাহন · দ্বিভাষিক সিস্টেম ব্রিফ",
-    title: "দৃষ্টিপ্রতিবন্ধী ব্যক্তিদের জন্য একটি সমন্বিত সহায়ক প্ল্যাটফর্ম",
-    lead: "একটি স্বয়ংক্রিয় প্রোটোটাইপ, যেখানে লেন নেভিগেশন, বাংলাদেশি মুদ্রা শনাক্তকরণ, GPS/GSM ট্র্যাকিং এবং নিরাপত্তা বৈশিষ্ট্য একই সহায়ক যানবাহন প্ল্যাটফর্মে যুক্ত করা হয়েছে।",
+    eyebrow: "জয়িতী · ডিসেম্বর ২০২৬",
+    title: "ডান বাঁক ও সোজা পথের শ্রেণিবিন্যাস",
+    lead: "Raspberry Pi 5 ও Arduino Uno-ভিত্তিক গাড়ির জন্য লেনের দিক শনাক্তকারী তৈরি করেছি। ওপর থেকে দেখা ট্র্যাকের একই ছবি ব্যবহার করে এটি U-Net ও স্লাইডিং-উইন্ডো পদ্ধতির পূর্বানুমান একত্র করে।",
     publicationAccess: "প্রকাশনা অ্যাক্সেস",
     maintenanceMessage: "রক্ষণাবেক্ষণ চলছে — গবেষণা নথিটি জনসাধারণের জন্য উন্মুক্ত নয়।",
     scannerTitle: "সহায়ক যানবাহনের স্ক্যানার",
     scannerDescription: "স্বয়ংক্রিয় গাড়ি, লেন, স্টপ-সাইন শনাক্তকরণ এবং GPS সংযোগের একটি ব্যাখ্যামূলক স্ক্যানার দৃশ্য।",
     scannerNote: "ব্যাখ্যামূলক সিস্টেম ম্যাপ — এটি লাইভ সেন্সর ফিড নয়",
-    metricsLabel: "প্রতিবেদিত ফলাফল",
+    metricsLabel: "লেন শ্রেণিবিন্যাসের ফলাফল",
     metrics: [
-      { value: "85%", label: "নেভিগেশন সাফল্য", note: "কাস্টম ট্র্যাকে ২০টির মধ্যে ১৭টি পরীক্ষা" },
-      { value: "0.965", label: "YOLOv8 mAP@50", note: "স্টপ-সাইন ও প্রতিবন্ধক শ্রেণির গড়" },
-      { value: "0.995", label: "YOLOv11 mAP@50", note: "ছয় ধরনের মুদ্রা শ্রেণির গড়" },
-      { value: "98%", label: "SMS প্রেরণ", note: "৫০টি পরীক্ষামূলক বার্তার মধ্যে ৪৯টি" },
+      { value: "৯৪.৯৭%", label: "পর্যালোচিত ডান বাঁক ও সোজা পথ", note: "১৯৯টির মধ্যে ১৮৯টি সঠিক, প্রতিটি পদ্ধতি আলাদাভাবে ১৮৫টি" },
+      { value: "১৪.৩৯ FPS", label: "ল্যাপটপ CPU রিপ্লে", note: "আলাদা ৯৫ ফ্রেমে দুটি পদ্ধতি চালানো হয়েছে" },
+      { value: "৫০/৬৭", label: "হাতে চালানো পরীক্ষায় ডান বাঁক", note: "একটি রেকর্ডিং থেকে আলাদাভাবে হিসাব করা হয়েছে" },
     ],
-    systemsLabel: "চারটি সমন্বিত সাবসিস্টেম",
+    systemsLabel: "আগের সহায়ক প্রোটোটাইপ",
     systems: [
       {
         title: "স্বয়ংক্রিয় নেভিগেশন",
@@ -79,7 +77,7 @@ const COPY = {
       },
       {
         title: "ডিজিটাল ওয়ালেট",
-        text: "YOLOv11 বাংলাদেশের ছয় ধরনের ব্যাংকনোট শনাক্ত করে। টেবিল VII-এ গড় precision 0.996 এবং গড় recall 0.999 প্রতিবেদন করা হয়েছে।",
+        text: "YOLOv11 বাংলাদেশের ছয় ধরনের ব্যাংকনোট শনাক্ত করে।",
       },
       {
         title: "অবস্থান ট্র্যাকিং",
@@ -91,7 +89,7 @@ const COPY = {
       },
     ],
     limitsLabel: "প্রমাণের সীমা",
-    limits: "গবেষণায় একটি কাস্টম ট্র্যাক, ২০টি নেভিগেশন পরীক্ষা, ছোট কাস্টম ইমেজ ডেটাসেট এবং ঘরের ভেতরে স্যাটেলাইট-সংযোগ সীমিত এমন GPS ব্যবহার করা হয়েছে। এটি সাবসিস্টেম সমন্বয় দেখায়; সড়ক-প্রস্তুত নিরাপত্তা বা যাচাইকৃত GPS নির্ভুলতা প্রতিষ্ঠা করে না।",
+    limits: "পর্যালোচনার আগে U-Net পদ্ধতি দিয়ে ১৯৯টি দৃশ্য বাছাই করা হয়েছে। হাতে চালানো পরীক্ষার কিছু দৃশ্য একই রেকর্ডিং থেকে এসেছে এবং ফল আলাদাভাবে হিসাব করা হয়েছে। বাস্তব ট্র্যাকে বাম বাঁক, স্বয়ংক্রিয় পূর্ণ ল্যাপ এবং Pi-তে যৌথ পদ্ধতির কার্যকারিতা এখনো যাচাই করা বাকি।",
     languageNote: "ডিফল্ট ভাষা ইংরেজি। এই সুইচটি পাবলিক প্রজেক্ট ব্রিফের ভাষা বদলায়। গবেষণা নথির অ্যাক্সেস রক্ষণাবেক্ষণাধীন।",
   },
 } as const;

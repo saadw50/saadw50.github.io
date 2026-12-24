@@ -116,7 +116,7 @@ export default function AssistiveScanner({
       <div className="scanner-status" role="status">{status}</div>
 
       <div className="paper-readout" aria-hidden="true">
-        <span><small>NAV</small><b>PIXEL SUM</b></span>
+        <span><small>NAV</small><b>LANE VISION</b></span>
         <span><small>VISION</small><b>YOLOv8</b></span>
         <span><small>WALLET</small><b>YOLOv11</b></span>
         <span><small>LINK</small><b>GPS / GSM</b></span>
